@@ -5,7 +5,7 @@ This file analyses data and provides statistics from songs.csv,
 particularly for the vocal synthesizers found in the dataset.
 """
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.express as px
 
 
 VOCALOIDS = ["Kagamine Rin", "Kasane Teto", "GUMI"]
@@ -91,15 +91,15 @@ def plot_total_counts(songs):
     Plots a graph for the total counts of selected vocal synthesizers.
     """
     data = pd.Series(total_counts(songs))
-    fig, ax = plt.subplots(1)
-
-    data.plot(ax=ax, kind="bar", rot=0)
-    plt.xlabel("Vocal Synthesizer")
-    plt.ylabel("Total Number of Songs with Synthesizer")
-    plt.title("Selected Vocal Synthesizers Total Count")
-
-    plt.savefig("vocal_synth_counts.png", bbox_inches="tight")
-    plt.close(fig)
+    fig = px.bar(data, labels={"variable": "", "value": ""})
+    fig.update_layout(
+            title="Selected Vocal Synthesizers Total Count",
+            xaxis_title="Vocal Synthesizer",
+            yaxis_title="Total Number of Songs with Synthesizers",
+            showlegend=False
+    )
+    fig.write_image("vocal_synth_counts.png")
+    fig.show()
 
 
 def plot_count_per_year(songs):
@@ -107,16 +107,16 @@ def plot_count_per_year(songs):
     Plots a graph for the counts per year for selected vocal synthesizers.
     """
     data = count_per_year(songs).reset_index()
-    fig, ax = plt.subplots(1)
-
-    data.plot(ax=ax, x="year")
-    plt.xlabel("Published Year")
-    plt.ylabel("Songs with Synthesizer")
-    plt.xticks(data["year"], rotation=45)
-    plt.title("Selected Vocal Synthesizers Count by Year")
-
-    plt.savefig("vocal_synth_count_year.png", bbox_inches="tight")
-    plt.close(fig)
+    fig = px.line(data, x="year", y=VOCALOIDS)
+    fig.update_layout(
+        title="Selected Vocal Synthesizers Count by Year",
+        xaxis_title="Published Year",
+        yaxis_title="Songs with Synthesizers",
+        legend_title_text="Vocal Sythesizers"
+    )
+    fig.update_xaxes(dtick=1)
+    fig.write_image("vocal_synth_count_year.png")
+    fig.show()
 
 
 def plot_share_per_year(songs):
@@ -124,15 +124,16 @@ def plot_share_per_year(songs):
     Plots a graph for the share per year for selected vocal synthesizers.
     """
     data = share_per_year(songs).reset_index()
-    fig, ax = plt.subplots(1)
-
-    data.plot(ax=ax, x="year")
-    plt.xlabel("Published Year")
-    plt.ylabel("Songs with Synthesizer(%)")
-    plt.xticks(data["year"], rotation=45)
-    plt.title("Selected Vocal Synthesizers Share by Year")
-
-    plt.savefig("vocal_synth_share_year.png", bbox_inches="tight")
+    fig = px.line(data, x="year", y=VOCALOIDS)
+    fig.update_layout(
+            title="Selected Vocal Synthesizers Share by Year",
+            xaxis_title="Published Year",
+            yaxis_title="Songs with Synthesizers (%)",
+            legend_title_text="Vocal Sythesizers"
+        )
+    fig.update_xaxes(dtick=1)
+    fig.write_image("vocal_synth_share_year.png")
+    fig.show()
 
 
 def main():
