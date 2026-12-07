@@ -36,9 +36,20 @@ def plot_yearly_song_length(songs):
         x=years,
         y=mean_song_lengths,
         title="Mean Song Length by Year",
+        labels={
+            "x": "Year",
+            "y": "Mean song length"
+        },
         markers=True
     )
-    fig.write_image("mean_yearly_length_plotly.png")
+
+    fig.update_layout(
+        xaxis_title="Publication year",
+        yaxis_title="Songs with genre tag (%)",
+        hovermode="x unified",
+    )
+    fig.update_xaxes(dtick=1)
+    fig.write_image("mean_yearly_length.png")
     fig.show()
 
 
