@@ -7,7 +7,8 @@ song data and popular song data.
 """
 
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.express as px
+
 
 SELECT_GENRES = ["pop", "j-pop", "rock", "electropop", "edm",
                  "jazz", "metal",
@@ -40,19 +41,20 @@ def plot_genre_counts(songs):
     """
     genre_counts = get_genre_data(songs)
     counts = pd.Series(genre_counts).sort_values()
+    fig = px.bar(
+        x=counts.values,
+        y=counts.index,
+        orientation="h",
+        title="Frequency of Selected Genre Tags",
+        labels={
+            "x": "Number of tag occurrences",
+            "y": "Genre tag"
+        }
+    )
 
-    fig, ax = plt.subplots(figsize=(9, 5))
-    bars = ax.barh(counts.index, counts.values)
-    ax.bar_label(bars, padding=3)
-    ax.margins(x=0.12)
-
-    ax.set_title("Frequency of Selected Genre Tags")
-    ax.set_xlabel("Number of tag occurrences")
-    ax.set_ylabel("Genre tag")
-
-    fig.tight_layout()
-    fig.savefig("genre_counts.png", bbox_inches="tight")
-    plt.close(fig)
+    fig.update_traces(textposition="outside")
+    fig.write_image("genre_counts.png")
+    fig.show()
 
 
 def plot_genre_trends(songs, title, filename):
@@ -89,19 +91,33 @@ def plot_genre_trends(songs, title, filename):
             }
 
     years = sorted(yearly_genre_share)
-    fig, ax = plt.subplots(figsize=(10, 5))
+    shares = []
 
     for genre in SELECT_GENRES:
-        shares = [yearly_genre_share[year][genre] for year in years]
-        ax.plot(years, shares, label=genre)
+        genre_shares = [yearly_genre_share[year][genre] for year in years]
+        shares.append(genre_shares)
 
-    ax.set_title(title)
-    ax.set_xlabel("Publication year")
-    ax.set_ylabel("Songs with genre tag (%)")
-    ax.set_xticks(years[::2])
-    ax.legend(title="Genre", loc="upper left", bbox_to_anchor=(1, 1))
-    fig.savefig(filename, bbox_inches="tight")
-    plt.close(fig)
+    fig = px.line(
+        x=years,
+        y=shares,
+        title=title,
+        markers=True
+    )
+
+    for trace, genre in zip(fig.data, SELECT_GENRES):
+        trace.name = genre
+        trace.hovertemplate = genre + ": %{y:.2f}%<extra></extra>"
+
+    fig.update_layout(
+        title=title,
+        xaxis_title="Publication year",
+        yaxis_title="Songs with genre tag (%)",
+        legend_title="Genre",
+        hovermode="x unified",
+    )
+    fig.update_xaxes(dtick=1)
+    fig.write_image(filename, width=1100, height=550)
+    fig.show()
 
 
 def main():
@@ -114,6 +130,7 @@ def main():
         "Genre Share Among All Tagged Songs",
         "genre_trends.png",
     )
+
     plot_genre_trends(
         popular_songs,
         "Genre Share Among Popular Tagged Songs",

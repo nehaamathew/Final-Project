@@ -6,7 +6,7 @@ Summarizes song durations and plots mean song length by publication year.
 """
 
 import pandas as pd
-import matplotlib.pyplot as plt
+import plotly.express as px
 
 
 def get_song_length_data(songs):
@@ -32,14 +32,25 @@ def plot_yearly_song_length(songs):
     mean_length_by_year = valid_data.groupby("year")["duration_seconds"].mean()
     years = mean_length_by_year.index
     mean_song_lengths = mean_length_by_year.values
+    fig = px.line(
+        x=years,
+        y=mean_song_lengths,
+        title="Mean Song Length by Year",
+        labels={
+            "x": "Year",
+            "y": "Mean song length"
+        },
+        markers=True
+    )
 
-    plt.plot(years, mean_song_lengths)
-    plt.title("Mean Song Length by Year")
-    plt.xlabel("Publication year")
-    plt.xticks(years, rotation=45)
-    plt.ylabel("Song duration (seconds)")
-    plt.savefig("mean_yearly_length.png", bbox_inches="tight")
-    plt.close()
+    fig.update_layout(
+        xaxis_title="Publication year",
+        yaxis_title="Songs with genre tag (%)",
+        hovermode="x unified",
+    )
+    fig.update_xaxes(dtick=1)
+    fig.write_image("mean_yearly_length.png")
+    fig.show()
 
 
 def main():
