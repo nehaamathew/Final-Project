@@ -114,7 +114,7 @@ def plot_count_per_year(songs):
         yaxis_title="Songs with Synthesizers",
         legend_title_text="Vocal Sythesizers"
     )
-    fig.update_xaxes(dtick=1)
+    fig.update_xaxes(dtick=1, rangeslider_visible=True)
     fig.write_image("vocal_synth_count_year.png")
     fig.show()
 
@@ -131,7 +131,7 @@ def plot_share_per_year(songs):
             yaxis_title="Songs with Synthesizers (%)",
             legend_title_text="Vocal Sythesizers"
         )
-    fig.update_xaxes(dtick=1)
+    fig.update_xaxes(dtick=1, rangeslider_visible=True)
     fig.write_image("vocal_synth_share_year.png")
     fig.show()
 
