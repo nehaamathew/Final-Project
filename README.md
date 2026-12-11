@@ -13,6 +13,7 @@ START_COLLECTION = True
 
 ## Python Files to Run
 There are 3 main python files used to produce the results and visualizations, each correpsonding to a research question.  
+
 `song_length.py` produces the results for Research Question 1:  
 > How much has song length changed over time?
 
@@ -22,4 +23,4 @@ There are 3 main python files used to produce the results and visualizations, ea
 `vocal_synth.py` produces the results for Research Question 3:  
 > How has the representation of certain vocal synthesizers changed over time?
 
-Each of these files save the visualizations as a `png`, but it will also pop up on a default browser for the user to be able to interact with it
+Each of these files save the visualizations as a `png`, but it will also pop up on a default browser for the user to be able to interact with it.
